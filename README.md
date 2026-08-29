@@ -37,7 +37,9 @@ npm run setup
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000/preview](http://localhost:3000/preview) and walk each live agency site.
+
+The preview page is the product tour: four websites, then booking, admin, finance, theme switch, and the parent desk. Use it to keep or cut features.
 
 ## Stripe monthly billing
 

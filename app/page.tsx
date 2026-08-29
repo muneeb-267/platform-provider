@@ -26,8 +26,8 @@ export default async function HomePage() {
               <Link href="/signup" className="rounded-full bg-ink px-5 py-3 text-sand">
                 Onboard an agency
               </Link>
-              <Link href="/demo" className="rounded-full border border-ink/15 px-5 py-3">
-                Open the live desks
+              <Link href="/preview" className="rounded-full border border-ink/15 px-5 py-3">
+                Walk the live sites
               </Link>
             </div>
           </div>

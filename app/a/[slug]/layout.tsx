@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { AgencyFooter, AgencyHeader } from "@/components/agency-chrome";
+import { PreviewDock } from "@/components/preview-dock";
+import { isDemoSlug } from "@/lib/preview";
 import { normalizeThemeId } from "@/lib/themes";
 
 export default async function AgencyLayout({
@@ -20,6 +22,7 @@ export default async function AgencyLayout({
 
   return (
     <div data-theme={normalizeThemeId(agency.theme)} className="agency-shell">
+      {isDemoSlug(slug) ? <PreviewDock currentSlug={slug} /> : null}
       <AgencyHeader agency={agency} adminHref={canAdmin ? `/a/${slug}/admin` : null} />
       {children}
       <AgencyFooter agency={agency} />

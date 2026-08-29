@@ -16,8 +16,8 @@ export function ParentNav({ user }: { user: SessionUser | null }) {
           <Link href="/pricing" className="hover:text-rust">
             Pricing
           </Link>
-          <Link href="/demo" className="hover:text-rust">
-            Live desks
+          <Link href="/preview" className="hover:text-rust">
+            Live preview
           </Link>
           {user ? (
             <>
