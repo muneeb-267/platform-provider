@@ -15,6 +15,7 @@ async function main() {
   const runginHash = await bcrypt.hash("rungin-demo", 12);
   const schengenHash = await bcrypt.hash("schengen-demo", 12);
   const nomadHash = await bcrypt.hash("nomad-demo", 12);
+  const nimbusHash = await bcrypt.hash("nimbus-demo", 12);
 
   await prisma.user.create({
     data: {
@@ -29,12 +30,12 @@ async function main() {
     data: {
       slug: "rungin",
       name: "Rungin Travels",
-      tagline: "Northern roads, measured departures.",
+      tagline: "Family trips on the northern roads.",
       city: "Lahore",
       country: "Pakistan",
       phone: "+92 42 111 784 646",
       email: "hello@rungin.test",
-      theme: "atlas",
+      theme: "hearth",
       planId: "growth",
       subscriptionStatus: "active",
     },
@@ -44,12 +45,12 @@ async function main() {
     data: {
       slug: "schengen",
       name: "Schengen",
-      tagline: "Europe, booked with a desk that answers.",
+      tagline: "Private European itineraries, written quietly.",
       city: "Dubai",
       country: "UAE",
       phone: "+971 4 555 0190",
       email: "desk@schengen.test",
-      theme: "harbor",
+      theme: "luxe",
       planId: "partner",
       subscriptionStatus: "active",
     },
@@ -64,8 +65,23 @@ async function main() {
       country: "Pakistan",
       phone: "+92 51 111 743 343",
       email: "ops@ridge.test",
-      theme: "nomad",
+      theme: "volt",
       planId: "starter",
+      subscriptionStatus: "active",
+    },
+  });
+
+  const nimbus = await prisma.agency.create({
+    data: {
+      slug: "nimbus",
+      name: "Nimbus",
+      tagline: "Live seats. Clean routes. Instant holds.",
+      city: "Karachi",
+      country: "Pakistan",
+      phone: "+92 21 111 646 787",
+      email: "ops@nimbus.test",
+      theme: "apex",
+      planId: "growth",
       subscriptionStatus: "active",
     },
   });
@@ -92,6 +108,13 @@ async function main() {
         name: "Kamal Ridge",
         role: "AGENCY_ADMIN",
         agencyId: ridge.id,
+      },
+      {
+        email: "admin@nimbus.test",
+        passwordHash: nimbusHash,
+        name: "Sara Nimbus",
+        role: "AGENCY_ADMIN",
+        agencyId: nimbus.id,
       },
     ],
   });
@@ -133,6 +156,16 @@ async function main() {
       returnsAt: nextMonth(8),
       priceCents: 6500,
       vehicle: "Sleeper Coach",
+    },
+    {
+      title: "Murree Weekend",
+      destination: "Murree",
+      origin: "Lahore",
+      summary: "A gentle two-night hill trip with family rooms and an easy walk day.",
+      departsAt: nextMonth(11),
+      returnsAt: nextMonth(13),
+      priceCents: 9800,
+      vehicle: "Coach",
     },
   ];
 
@@ -192,6 +225,39 @@ async function main() {
     },
   ];
 
+  const nimbusTrips = [
+    {
+      title: "Islamabad Express",
+      destination: "Islamabad",
+      origin: "Karachi",
+      summary: "Morning hop with live seat inventory and a same-day return option.",
+      departsAt: nextMonth(4),
+      returnsAt: nextMonth(4),
+      priceCents: 22000,
+      vehicle: "Air",
+    },
+    {
+      title: "Istanbul Weekend",
+      destination: "Istanbul",
+      origin: "Karachi",
+      summary: "Two nights, one connection, and a seat map that updates as holds land.",
+      departsAt: nextMonth(22),
+      returnsAt: nextMonth(25),
+      priceCents: 76000,
+      vehicle: "Air",
+    },
+    {
+      title: "London Desk",
+      destination: "London",
+      origin: "Karachi",
+      summary: "A weekday business route with clear availability and instant confirmation.",
+      departsAt: nextMonth(28),
+      returnsAt: nextMonth(32),
+      priceCents: 118000,
+      vehicle: "Air",
+    },
+  ];
+
   async function seedTrips(
     agencyId: string,
     trips: Array<{
@@ -221,6 +287,7 @@ async function main() {
   await seedTrips(rungin.id, runginTrips);
   await seedTrips(schengen.id, schengenTrips);
   await seedTrips(ridge.id, ridgeTrips);
+  await seedTrips(nimbus.id, nimbusTrips);
 
   const hunza = await prisma.trip.findFirstOrThrow({
     where: { title: "Hunza Valley Coach" },

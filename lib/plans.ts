@@ -17,7 +17,7 @@ export const PLANS: Plan[] = [
     tagline: "One live agency site and the booking desk.",
     features: [
       "One branded website",
-      "Choose any of the three themes",
+      "Choose any of the four templates",
       "Seat maps and guest bookings",
       "Admin panel and finance ledger",
       "Email support",
@@ -31,7 +31,7 @@ export const PLANS: Plan[] = [
     features: [
       "Everything in Starter",
       "Unlimited published trips",
-      "Theme switching anytime",
+      "Switch templates anytime",
       "Finance export-ready ledger",
       "Priority onboarding",
     ],

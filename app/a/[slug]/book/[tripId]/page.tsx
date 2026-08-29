@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { BookingForm } from "@/components/booking-form";
+import { BookingHeading } from "@/components/booking-shell";
 import { formatDate, money } from "@/lib/utils";
 
 export default async function BookPage({
@@ -17,10 +18,13 @@ export default async function BookPage({
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
-      <p className="text-xs uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
-        {trip.title} · {formatDate(trip.departsAt)} · {money(trip.priceCents, trip.currency)} / seat
+      <BookingHeading
+        kicker={`${trip.title} · ${formatDate(trip.departsAt)} · ${money(trip.priceCents, trip.currency)} / seat`}
+        title="Hold a seat"
+      />
+      <p className="mt-3 max-w-2xl text-sm" style={{ color: "var(--muted)" }}>
+        Same map on every template: 2–2 coach, click to select, then name, email, and phone.
       </p>
-      <h1 className="agency-display mt-3 text-5xl">Hold a seat</h1>
       <div className="mt-10">
         <BookingForm
           slug={slug}

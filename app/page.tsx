@@ -32,7 +32,7 @@ export default async function HomePage() {
             </div>
           </div>
           <aside className="rounded-[2rem] bg-ink p-8 text-sand">
-            <p className="text-xs uppercase tracking-[0.2em] text-sand/50">Same system, three faces</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-sand/50">Same system, four front ends</p>
             <ul className="mt-6 space-y-5">
               {THEMES.map((theme) => (
                 <li key={theme.id} className="border-t border-white/10 pt-4">

@@ -18,7 +18,7 @@ export default async function AdminThemePage({
       <p className="mt-2 max-w-2xl" style={{ color: "var(--muted)" }}>
         The booking engine does not change. Only the public website skin changes.
       </p>
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
         {THEMES.map((theme) => (
           <form
             key={theme.id}
@@ -26,6 +26,9 @@ export default async function AdminThemePage({
             className="rounded-2xl border p-5"
             style={{ borderColor: "var(--line)", background: "var(--card)" }}
           >
+            <p className="text-xs uppercase tracking-[0.16em]" style={{ color: "var(--muted)" }}>
+              {theme.family}
+            </p>
             <h2 className="agency-display text-2xl">{theme.name}</h2>
             <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
               {theme.pitch}

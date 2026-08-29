@@ -97,7 +97,7 @@ export function SignupForm({ defaultPlan }: { defaultPlan?: string }) {
       </label>
       <fieldset className="md:col-span-2">
         <legend className="mb-2 text-sm">Theme</legend>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2">
           {THEMES.map((theme, index) => (
             <label key={theme.id} className="rounded-xl border border-ink/10 bg-white p-3 text-sm">
               <input
@@ -108,6 +108,7 @@ export function SignupForm({ defaultPlan }: { defaultPlan?: string }) {
                 className="mr-2"
               />
               <span className="font-medium">{theme.name}</span>
+              <span className="ml-2 text-ink/40">{theme.family}</span>
               <p className="mt-1 text-ink/60">{theme.pitch}</p>
             </label>
           ))}

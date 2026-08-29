@@ -16,9 +16,10 @@ export default async function LoginPage() {
           </p>
           <ul className="mt-8 space-y-2 text-sm text-ink/70">
             <li>platform@tourstack.test · tourstack-demo</li>
-            <li>admin@rungin.test · rungin-demo</li>
-            <li>admin@schengen.test · schengen-demo</li>
-            <li>admin@ridge.test · nomad-demo</li>
+            <li>admin@schengen.test · schengen-demo · Luxe</li>
+            <li>admin@ridge.test · nomad-demo · Volt</li>
+            <li>admin@rungin.test · rungin-demo · Hearth</li>
+            <li>admin@nimbus.test · nimbus-demo · Apex</li>
           </ul>
         </div>
         <div className="rounded-3xl border border-ink/10 bg-white p-8">

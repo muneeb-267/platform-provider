@@ -55,7 +55,7 @@ export function ParentFooter() {
     <footer className="border-t border-ink/10">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-10 text-sm text-ink/60 md:flex-row md:justify-between">
         <p>Tourstack is the parent platform. Agencies keep their own brand.</p>
-        <p>Monthly subscription. One backend. Three front ends.</p>
+        <p>Monthly subscription. One backend. Four front ends.</p>
       </div>
     </footer>
   );

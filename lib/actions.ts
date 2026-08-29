@@ -71,7 +71,7 @@ export async function signupAction(_prev: { error?: string } | null, formData: F
     return { error: "Check the form. Every field is required, and the password needs 8 characters." };
   }
   if (!isThemeId(parsed.data.theme)) {
-    return { error: "Choose one of the three themes." };
+    return { error: "Choose one of the four templates." };
   }
   if (!["starter", "growth", "partner"].includes(parsed.data.planId)) {
     return { error: "Choose a monthly plan." };
