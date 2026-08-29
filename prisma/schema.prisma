@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String
+  agencyId     String?
+  agency       Agency?  @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+}
+
+model Agency {
+  id                   String    @id @default(cuid())
+  slug                 String    @unique
+  name                 String
+  tagline              String    @default("")
+  city                 String    @default("")
+  country              String    @default("")
+  phone                String    @default("")
+  email                String
+  theme                String    @default("atlas")
+  planId               String    @default("growth")
+  subscriptionStatus   String    @default("trial")
+  stripeCustomerId     String?
+  stripeSubscriptionId String?
+  stripePriceId        String?
+  trialEndsAt          DateTime?
+  createdAt            DateTime  @default(now())
+  users                User[]
+  trips                Trip[]
+  bookings             Booking[]
+}
+
+model Trip {
+  id          String    @id @default(cuid())
+  agencyId    String
+  agency      Agency    @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  title       String
+  destination String
+  origin      String
+  summary     String
+  departsAt   DateTime
+  returnsAt   DateTime?
+  priceCents  Int
+  currency    String    @default("USD")
+  vehicle     String    @default("Coach")
+  published   Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  seats       Seat[]
+  bookings    Booking[]
+}
+
+model Seat {
+  id        String   @id @default(cuid())
+  tripId    String
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  label     String
+  row       Int
+  col       Int
+  status    String   @default("available")
+  bookingId String?
+  booking   Booking? @relation(fields: [bookingId], references: [id])
+
+  @@unique([tripId, label])
+}
+
+model Booking {
+  id          String    @id @default(cuid())
+  reference   String    @unique
+  agencyId    String
+  agency      Agency    @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  tripId      String
+  trip        Trip      @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  guestName   String
+  guestEmail  String
+  guestPhone  String
+  notes       String    @default("")
+  amountCents Int
+  currency    String    @default("USD")
+  status      String    @default("pending")
+  paidAt      DateTime?
+  createdAt   DateTime  @default(now())
+  seats       Seat[]
+}

@@ -1,0 +1,526 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: #f3eee4;
+  color: #14110e;
+}
+
+::selection {
+  background: #c45c26;
+  color: #fff8f1;
+}
+
+.agency-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.agency-shell h1,
+.agency-shell h2,
+.agency-shell h3,
+.agency-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.dest-field {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.1rem;
+  color: #fff8ef;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.dest-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.28), transparent 55%);
+}
+
+.dest-field span {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.booking-facts dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.theme-cta {
+  border-radius: var(--cta-radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.8rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.seat-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--seat-radius);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 180ms var(--motion), background 180ms var(--motion);
+}
+
+.seat-available {
+  background: color-mix(in srgb, var(--seat) 14%, var(--card));
+  color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--seat) 40%, var(--line));
+}
+
+.seat-selected {
+  background: var(--seat);
+  color: var(--accent-ink);
+}
+
+.seat-booked,
+.seat-reserved {
+  background: var(--seat-taken);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Luxe — luxury / minimalist */
+[data-theme="luxe"] {
+  --bg: #f6f1e8;
+  --fg: #161513;
+  --muted: #6d675d;
+  --accent: #b08a3e;
+  --accent-ink: #161513;
+  --card: #fffaf2;
+  --line: #ddd4c4;
+  --seat: #161513;
+  --seat-taken: #d4cbb8;
+  --hero: #11100e;
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-outfit);
+  --seat-radius: 0.15rem;
+  --cta-radius: 0;
+  --motion: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-theme="luxe"] .luxe-image,
+[data-theme="luxe"] .luxe-parallax {
+  transition: transform 1.6s var(--motion);
+}
+
+[data-theme="luxe"] .group:hover .luxe-image,
+[data-theme="luxe"] .luxe-hero:hover .luxe-parallax {
+  transform: scale(1.04);
+}
+
+[data-theme="luxe"] .luxe-reveal {
+  animation: luxe-fade 1.4s var(--motion) both;
+}
+
+[data-theme="luxe"] .luxe-gallery {
+  scroll-snap-type: x mandatory;
+}
+
+[data-theme="luxe"] .luxe-card {
+  scroll-snap-align: start;
+}
+
+[data-theme="luxe"] .theme-cta {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Volt — bold / adventurous */
+[data-theme="volt"] {
+  --bg: #0c0b0a;
+  --fg: #fff4e6;
+  --muted: #c8b39a;
+  --accent: #ff4d1c;
+  --accent-ink: #140800;
+  --card: #161310;
+  --line: #2c241c;
+  --seat: #ff4d1c;
+  --seat-taken: #3a2c22;
+  --hero: #0c0b0a;
+  --font-display: var(--font-oswald);
+  --font-body: var(--font-outfit);
+  --seat-radius: 0.2rem;
+  --cta-radius: 0.2rem;
+  --motion: cubic-bezier(0.2, 1.4, 0.3, 1);
+}
+
+[data-theme="volt"] .volt-header,
+[data-theme="volt"] .volt-footer {
+  background: #080706;
+  border-bottom: 3px solid var(--accent);
+}
+
+[data-theme="volt"] .volt-footer {
+  border-bottom: 0;
+  border-top: 3px solid var(--accent);
+}
+
+[data-theme="volt"] .volt-hero {
+  background:
+    linear-gradient(135deg, #1a0d08 0%, #0c0b0a 48%, #14110c 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+[data-theme="volt"] .volt-band {
+  background: repeating-linear-gradient(
+    -12deg,
+    #0c0b0a,
+    #0c0b0a 40px,
+    #110e0b 40px,
+    #110e0b 42px
+  );
+}
+
+[data-theme="volt"] .volt-layer {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+}
+
+[data-theme="volt"] .volt-layer-a {
+  width: 46%;
+  height: 70%;
+  right: -6%;
+  top: 8%;
+  background: #ff4d1c;
+  opacity: 0.12;
+  transform: rotate(18deg);
+}
+
+[data-theme="volt"] .volt-layer-b {
+  width: 28%;
+  height: 40%;
+  right: 12%;
+  top: 28%;
+  background: #19d0c3;
+  opacity: 0.1;
+  transform: rotate(-12deg);
+}
+
+[data-theme="volt"] .volt-card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  transform: rotate(-1.2deg);
+  transition: transform 180ms var(--motion);
+}
+
+[data-theme="volt"] .volt-card:hover {
+  transform: rotate(1.5deg) scale(1.03);
+}
+
+[data-theme="volt"] .volt-badge {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 2;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.55rem;
+}
+
+[data-theme="volt"] .volt-badge-alt {
+  background: #19d0c3;
+  color: #041716;
+}
+
+[data-theme="volt"] .volt-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 140ms var(--motion);
+}
+
+[data-theme="volt"] .volt-btn:hover {
+  transform: scale(1.06);
+}
+
+[data-theme="volt"] .theme-cta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="volt"] .seat-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+/* Hearth — warm / family */
+[data-theme="hearth"] {
+  --bg: #fff6eb;
+  --fg: #3d2a22;
+  --muted: #8a6b5c;
+  --accent: #ef7a55;
+  --accent-ink: #fffaf4;
+  --card: #fffdf9;
+  --line: #f0dcc8;
+  --seat: #4aa3d9;
+  --seat-taken: #ead8c6;
+  --hero: #ffe7c8;
+  --font-display: var(--font-nunito);
+  --font-body: var(--font-nunito);
+  --seat-radius: 999px;
+  --cta-radius: 999px;
+  --motion: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+[data-theme="hearth"] .hearth-header {
+  background: #fffaf3;
+}
+
+[data-theme="hearth"] .hearth-hero {
+  background: linear-gradient(180deg, #ffe7c8 0%, #fff3dd 100%);
+}
+
+[data-theme="hearth"] .hearth-card {
+  background: var(--card);
+  border-radius: 1.8rem;
+  box-shadow: 0 10px 30px rgb(80 40 20 / 0.08);
+  transition: transform 280ms var(--motion);
+}
+
+[data-theme="hearth"] .hearth-card:hover {
+  transform: translateY(-8px);
+}
+
+[data-theme="hearth"] .hearth-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  transition: transform 280ms var(--motion);
+}
+
+[data-theme="hearth"] .hearth-btn:hover {
+  transform: scale(1.05);
+}
+
+[data-theme="hearth"] .hearth-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: #ffd15c;
+  color: #7a4b12;
+  font-weight: 800;
+}
+
+[data-theme="hearth"] .hearth-price {
+  background: #d7f0ff;
+  color: #215d86;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}
+
+[data-theme="hearth"] .hearth-float {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+}
+
+[data-theme="hearth"] .hearth-cloud-a,
+[data-theme="hearth"] .hearth-cloud-b {
+  background: #fff;
+  opacity: 0.7;
+  animation: hearth-drift 10s ease-in-out infinite;
+}
+
+[data-theme="hearth"] .hearth-cloud-a {
+  width: 90px;
+  height: 36px;
+  top: 1.5rem;
+  right: 12%;
+}
+
+[data-theme="hearth"] .hearth-cloud-b {
+  width: 60px;
+  height: 26px;
+  top: 4.5rem;
+  right: 22%;
+  animation-delay: -3s;
+}
+
+[data-theme="hearth"] .hearth-sun {
+  width: 42px;
+  height: 42px;
+  top: 1.2rem;
+  left: 8%;
+  background: #ffd15c;
+  animation: hearth-bob 4.5s ease-in-out infinite;
+}
+
+[data-theme="hearth"] .hearth-footer {
+  background: #fff0d8;
+}
+
+/* Apex — sleek / modern tech */
+[data-theme="apex"] {
+  --bg: #f4f6fb;
+  --fg: #101828;
+  --muted: #667085;
+  --accent: #3b82f6;
+  --accent-ink: #ffffff;
+  --card: rgb(255 255 255 / 0.78);
+  --line: #d0d5dd;
+  --seat: #3b82f6;
+  --seat-taken: #e4e7ec;
+  --hero: #eef2ff;
+  --font-display: var(--font-space);
+  --font-body: var(--font-space);
+  --seat-radius: 0.4rem;
+  --cta-radius: 0.6rem;
+  --motion: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="apex"] .apex-header {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgb(16 24 40 / 0.06);
+}
+
+[data-theme="apex"] .apex-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 12px #3b82f6;
+}
+
+[data-theme="apex"] .apex-card,
+[data-theme="apex"] .apex-glass {
+  background: var(--card);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgb(16 24 40 / 0.06);
+  backdrop-filter: blur(18px);
+  transition: transform 320ms var(--motion), box-shadow 320ms var(--motion);
+}
+
+[data-theme="apex"] .apex-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgb(59 130 246 / 0.14);
+}
+
+[data-theme="apex"] .apex-btn,
+[data-theme="apex"] .theme-cta {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 0 0 0 rgb(59 130 246 / 0.35);
+  transition: box-shadow 320ms var(--motion), transform 320ms var(--motion);
+}
+
+[data-theme="apex"] .apex-btn:hover,
+[data-theme="apex"] .theme-cta:hover {
+  box-shadow: 0 0 24px rgb(59 130 246 / 0.45);
+}
+
+[data-theme="apex"] .apex-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #eff6ff;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+}
+
+[data-theme="apex"] .apex-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: #e4e7ec;
+  overflow: hidden;
+}
+
+[data-theme="apex"] .apex-meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
+}
+
+[data-theme="apex"] .apex-route {
+  color: var(--accent);
+}
+
+[data-theme="apex"] .apex-route path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: apex-draw 2.2s var(--motion) forwards;
+}
+
+[data-theme="apex"] .apex-footer {
+  color: var(--muted);
+}
+
+@keyframes luxe-fade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hearth-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes hearth-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes apex-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  [data-theme="volt"] .volt-hero {
+    clip-path: none;
+  }
+}
